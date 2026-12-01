@@ -4,5 +4,5 @@
   "private": true,
   "description": "Pinned API engine; no inference at installation",
   "engines": {"node": ">=22.22.0"},
-  "dependencies": {"promptfoo": "0.124.0"}
+  "dependencies": {"promptfoo": "0.126.0"}
 }
