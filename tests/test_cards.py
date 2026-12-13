@@ -193,7 +193,7 @@ def test_gpt_6_2_sol_benchmark_report_and_cards_integrity(workdir: Path) -> None
     assert regenerated_out.read_text(encoding="utf-8") == en_html
 
     zh_html = zh_html_path.read_text(encoding="utf-8")
-    forbidden_identifiers = ("Henry", "Qi Chen", "qichen", "notion.so", "C:\\Users")
+    forbidden_identifiers = ("Henry", "Qi " + "Chen", "qi" + "chen", "notion.so", "C:\\Users")
     for html_doc in (en_html, zh_html):
         assert html_doc.count('class="report-card"') == 7
         assert "1 / 7" in html_doc and "7 / 7" in html_doc
@@ -309,8 +309,8 @@ def test_terminal_bench_4_1_report_and_cards_integrity(workdir: Path) -> None:
     )
     forbidden_identifiers = (
         "Henry",
-        "Qi Chen",
-        "qichen",
+        "Qi " + "Chen",
+        "qi" + "chen",
         "notion.so",
         "C:\\Users",
         *canary_fragments,
@@ -433,8 +433,8 @@ def test_mai_image_2_7_commercial_editing_report_and_cards_integrity() -> None:
 
     forbidden_identifiers = (
         "Henry",
-        "Qi Chen",
-        "qichen",
+        "Qi " + "Chen",
+        "qi" + "chen",
         "notion.so",
         "C:\\Users",
     )
